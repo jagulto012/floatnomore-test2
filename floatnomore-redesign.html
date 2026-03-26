@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Float No More | Weighted Belt for Hot Tubs</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1f35;
+    --deep: #081525;
+    --teal: #1a7a8a;
+    --teal-light: #25a8bc;
+    --aqua: #4dd6e8;
+    --sand: #f0e8d8;
+    --cream: #faf7f2;
+    --white: #ffffff;
+    --text: #1a2a3a;
+    --muted: #5a7080;
+    --gold: #c8a96e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(8,21,37,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(77,214,232,0.1);
+    transition: all 0.3s;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 0.75rem; cursor: pointer;
+    text-decoration: none;
+  }
+  .nav-logo-mark {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), var(--aqua));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; font-weight: 700; color: white;
+    font-family: 'Playfair Display', serif;
+    flex-shrink: 0;
+  }
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: white; font-weight: 600; letter-spacing: 0.02em;
+  }
+  .nav-logo-text span { color: var(--aqua); }
+  .nav-links { display: flex; gap: 0.25rem; align-items: center; }
+  .nav-link {
+    background: none; border: none; cursor: pointer;
+    color: rgba(255,255,255,0.7); font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; font-weight: 500; padding: 0.5rem 0.85rem;
+    border-radius: 6px; transition: all 0.2s; letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+  .nav-link:hover, .nav-link.active { color: var(--aqua); background: rgba(77,214,232,0.08); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    color: white; border: none; border-radius: 8px; padding: 0.6rem 1.4rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; transition: all 0.25s; letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26,122,138,0.4); }
+
+  /* ── PAGES ── */
+  .page { display: none; min-height: 100vh; padding-top: 74px; }
+  .page.active { display: block; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; min-height: calc(100vh - 74px);
+    background: linear-gradient(160deg, var(--deep) 0%, var(--navy) 50%, #0a3040 100%);
+    display: flex; align-items: center; overflow: hidden;
+  }
+  .hero-bubbles {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .bubble {
+    position: absolute; border-radius: 50%;
+    background: rgba(77,214,232,0.06); border: 1px solid rgba(77,214,232,0.12);
+    animation: rise linear infinite;
+  }
+  .bubble:nth-child(1) { width: 60px; height: 60px; left: 10%; animation-duration: 8s; animation-delay: 0s; bottom: -60px; }
+  .bubble:nth-child(2) { width: 30px; height: 30px; left: 25%; animation-duration: 12s; animation-delay: 2s; bottom: -30px; }
+  .bubble:nth-child(3) { width: 80px; height: 80px; left: 50%; animation-duration: 10s; animation-delay: 1s; bottom: -80px; }
+  .bubble:nth-child(4) { width: 20px; height: 20px; left: 70%; animation-duration: 7s; animation-delay: 3s; bottom: -20px; }
+  .bubble:nth-child(5) { width: 45px; height: 45px; left: 85%; animation-duration: 9s; animation-delay: 0.5s; bottom: -45px; }
+  .bubble:nth-child(6) { width: 15px; height: 15px; left: 38%; animation-duration: 6s; animation-delay: 4s; bottom: -15px; }
+  @keyframes rise {
+    0% { transform: translateY(0) scale(1); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-110vh) scale(0.5); opacity: 0; }
+  }
+  .hero-wave {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 120px; overflow: hidden;
+  }
+  .hero-wave svg { width: 100%; height: 100%; }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1200px; margin: 0 auto; padding: 4rem 3rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(77,214,232,0.12); border: 1px solid rgba(77,214,232,0.3);
+    color: var(--aqua); border-radius: 20px; padding: 0.35rem 1rem;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.5rem; }
+  .hero-h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem); line-height: 1.1;
+    color: white; font-weight: 700; margin-bottom: 1.5rem;
+  }
+  .hero-h1 em { color: var(--aqua); font-style: normal; }
+  .hero-p {
+    color: rgba(255,255,255,0.65); font-size: 1.1rem; line-height: 1.7;
+    margin-bottom: 2.5rem; max-width: 480px;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    color: white; border: none; border-radius: 10px;
+    padding: 0.9rem 2rem; font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: all 0.25s; font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(26,122,138,0.5); }
+  .btn-outline {
+    background: transparent; color: white;
+    border: 1.5px solid rgba(255,255,255,0.3); border-radius: 10px;
+    padding: 0.9rem 2rem; font-size: 1rem; font-weight: 500;
+    cursor: pointer; transition: all 0.25s; font-family: 'DM Sans', sans-serif;
+  }
+  .btn-outline:hover { border-color: var(--aqua); color: var(--aqua); background: rgba(77,214,232,0.06); }
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center; position: relative;
+  }
+  .hero-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(77,214,232,0.2);
+    border-radius: 20px; padding: 2.5rem;
+    backdrop-filter: blur(10px);
+    animation: float-card 4s ease-in-out infinite;
+  }
+  @keyframes float-card {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .hero-card-title {
+    font-family: 'Playfair Display', serif; color: white;
+    font-size: 1.3rem; margin-bottom: 1.5rem; text-align: center;
+  }
+  .feature-pill {
+    display: flex; align-items: center; gap: 0.75rem;
+    background: rgba(77,214,232,0.08); border: 1px solid rgba(77,214,232,0.15);
+    border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 0.75rem;
+    color: white; font-size: 0.9rem;
+  }
+  .feature-pill-icon { color: var(--aqua); font-size: 1.1rem; }
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem;
+    border-top: 1px solid rgba(77,214,232,0.15); padding-top: 1.5rem;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--aqua); font-weight: 700; }
+  .hero-stat-label { color: rgba(255,255,255,0.5); font-size: 0.75rem; margin-top: 0.25rem; }
+
+  /* ── SECTION COMMONS ── */
+  .section { padding: 5rem 3rem; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 700; color: var(--navy);
+    line-height: 1.2; margin-bottom: 1rem;
+  }
+  .section-sub {
+    color: var(--muted); font-size: 1.05rem; line-height: 1.7; max-width: 600px;
+  }
+
+  /* ── FEATURES SECTION ── */
+  .features-bg { background: var(--navy); }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem;
+  }
+  .feature-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(77,214,232,0.12);
+    border-radius: 16px; padding: 2rem;
+    transition: all 0.3s;
+  }
+  .feature-card:hover {
+    background: rgba(77,214,232,0.06); border-color: rgba(77,214,232,0.3);
+    transform: translateY(-4px);
+  }
+  .feature-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: linear-gradient(135deg, rgba(26,122,138,0.3), rgba(77,214,232,0.15));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1.25rem;
+    border: 1px solid rgba(77,214,232,0.2);
+  }
+  .feature-card-title { color: white; font-weight: 600; font-size: 1rem; margin-bottom: 0.6rem; }
+  .feature-card-desc { color: rgba(255,255,255,0.5); font-size: 0.88rem; line-height: 1.6; }
+  .features-header .section-title { color: white; }
+  .features-header .section-sub { color: rgba(255,255,255,0.5); }
+
+  /* ── HOW IT WORKS ── */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3.5rem; position: relative; }
+  .steps::before {
+    content: ''; position: absolute; top: 28px; left: calc(16.6% + 1rem); right: calc(16.6% + 1rem);
+    height: 1px; background: linear-gradient(90deg, var(--teal), var(--aqua), var(--teal));
+    opacity: 0.3;
+  }
+  .step { text-align: center; }
+  .step-num {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    color: white; font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem;
+    box-shadow: 0 8px 24px rgba(26,122,138,0.35);
+  }
+  .step-title { font-weight: 600; font-size: 1rem; color: var(--navy); margin-bottom: 0.5rem; }
+  .step-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-bg { background: linear-gradient(160deg, var(--deep), var(--navy)); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .testimonial-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(77,214,232,0.12);
+    border-radius: 16px; padding: 2rem; position: relative;
+    transition: all 0.3s;
+  }
+  .testimonial-card:hover { border-color: rgba(77,214,232,0.3); transform: translateY(-3px); }
+  .testimonial-card::before {
+    content: '"'; position: absolute; top: 1rem; right: 1.5rem;
+    font-family: 'Playfair Display', serif; font-size: 5rem; line-height: 1;
+    color: rgba(77,214,232,0.12);
+  }
+  .stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 2px; }
+  .testimonial-text { color: rgba(255,255,255,0.75); font-size: 0.92rem; line-height: 1.7; margin-bottom: 1.25rem; }
+  .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+  .author-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), var(--aqua));
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 700; font-size: 0.85rem;
+  }
+  .author-name { color: white; font-weight: 600; font-size: 0.88rem; }
+  .author-loc { color: rgba(255,255,255,0.4); font-size: 0.78rem; }
+  .testimonials-header .section-title { color: white; }
+  .testimonials-header .section-sub { color: rgba(255,255,255,0.5); }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    background: linear-gradient(135deg, var(--teal) 0%, #0d4d5c 50%, var(--navy) 100%);
+    border-radius: 24px; padding: 4rem; text-align: center;
+    position: relative; overflow: hidden; margin: 0 3rem 5rem;
+  }
+  .cta-banner::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(77,214,232,0.2) 0%, transparent 60%);
+  }
+  .cta-banner-title {
+    font-family: 'Playfair Display', serif; color: white;
+    font-size: clamp(2rem, 3vw, 2.8rem); margin-bottom: 1rem; position: relative;
+  }
+  .cta-banner-sub { color: rgba(255,255,255,0.65); font-size: 1.05rem; margin-bottom: 2rem; position: relative; }
+  .cta-banner .btn-primary { position: relative; font-size: 1.05rem; padding: 1rem 2.5rem; }
+
+  /* ── INFO PAGE ── */
+  .info-hero {
+    background: linear-gradient(160deg, var(--deep), var(--navy));
+    padding: 5rem 3rem 4rem;
+  }
+  .info-hero-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .info-hero .section-title { color: white; }
+  .info-hero .section-sub { color: rgba(255,255,255,0.6); }
+  .product-visual {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(77,214,232,0.2);
+    border-radius: 20px; padding: 2.5rem; text-align: center;
+  }
+  .product-emoji { font-size: 6rem; margin-bottom: 1rem; }
+  .product-tag {
+    display: inline-block; background: rgba(77,214,232,0.15); color: var(--aqua);
+    border: 1px solid rgba(77,214,232,0.3); border-radius: 6px;
+    padding: 0.3rem 0.75rem; font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase; margin: 0.25rem;
+  }
+  .info-features { background: var(--cream); }
+  .info-features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 3rem; }
+  .info-feature-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    background: white; border: 1px solid rgba(0,0,0,0.07); border-radius: 12px; padding: 1.25rem;
+    transition: all 0.25s;
+  }
+  .info-feature-item:hover { border-color: var(--teal); box-shadow: 0 4px 20px rgba(26,122,138,0.08); }
+  .info-feature-check {
+    width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 0.8rem;
+  }
+  .info-feature-text { color: var(--text); font-size: 0.9rem; line-height: 1.5; }
+
+  /* ── FAQ PAGE ── */
+  .faq-hero { background: var(--navy); padding: 5rem 3rem 4rem; text-align: center; }
+  .faq-hero .section-title { color: white; font-size: clamp(2.5rem, 4vw, 3.5rem); }
+  .faq-hero .section-sub { color: rgba(255,255,255,0.6); margin: 0 auto; max-width: 560px; }
+  .faq-section { background: var(--cream); }
+  .faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 3rem; }
+  .faq-item {
+    background: white; border: 1px solid rgba(0,0,0,0.07); border-radius: 14px;
+    overflow: hidden; transition: all 0.25s; cursor: pointer;
+  }
+  .faq-item:hover { border-color: var(--teal); box-shadow: 0 4px 20px rgba(26,122,138,0.08); }
+  .faq-q {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 1.25rem 1.5rem; font-weight: 600; font-size: 0.92rem;
+    color: var(--navy);
+  }
+  .faq-q span { font-size: 0.85rem; color: var(--teal); flex-shrink: 0; }
+  .faq-a { padding: 0 1.5rem 1.25rem; color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
+  .faq-emoji { font-size: 1rem; margin-right: 0.4rem; }
+
+  /* ── SPECS PAGE ── */
+  .specs-hero { background: linear-gradient(160deg, var(--deep), var(--navy)); padding: 5rem 3rem 4rem; }
+  .specs-hero-inner { max-width: 1200px; margin: 0 auto; }
+  .specs-hero .section-title { color: white; }
+  .specs-hero .section-sub { color: rgba(255,255,255,0.6); }
+  .specs-tabs {
+    display: flex; gap: 0.5rem; margin-top: 2rem; flex-wrap: wrap;
+  }
+  .spec-tab {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(77,214,232,0.15);
+    color: rgba(255,255,255,0.6); border-radius: 8px; padding: 0.5rem 1.25rem;
+    font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .spec-tab.active, .spec-tab:hover { background: rgba(77,214,232,0.15); color: var(--aqua); border-color: rgba(77,214,232,0.4); }
+  .specs-section { background: var(--cream); }
+  .specs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .spec-card {
+    background: white; border: 1px solid rgba(0,0,0,0.07); border-radius: 16px; padding: 2rem;
+    text-align: center; transition: all 0.25s;
+  }
+  .spec-card:hover { border-color: var(--teal); box-shadow: 0 6px 24px rgba(26,122,138,0.1); transform: translateY(-3px); }
+  .spec-card-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .spec-card-label { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+  .spec-card-value { color: var(--navy); font-weight: 700; font-size: 1.1rem; font-family: 'Playfair Display', serif; }
+  .care-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 2rem; }
+  .care-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    background: white; border: 1px solid rgba(0,0,0,0.07); border-radius: 12px; padding: 1.25rem;
+  }
+  .care-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .care-text { color: var(--text); font-size: 0.88rem; line-height: 1.6; }
+  .care-text strong { color: var(--navy); display: block; margin-bottom: 0.25rem; }
+
+  /* ── RETAILERS PAGE ── */
+  .retailers-hero { background: var(--navy); padding: 5rem 3rem 4rem; text-align: center; }
+  .retailers-hero .section-title { color: white; }
+  .retailers-hero .section-sub { color: rgba(255,255,255,0.6); margin: 0 auto; }
+  .retailers-section { background: var(--cream); }
+  .retailers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .retailer-card {
+    background: white; border: 1px solid rgba(0,0,0,0.07); border-radius: 16px; padding: 2rem;
+    text-align: center; transition: all 0.3s;
+  }
+  .retailer-card:hover { border-color: var(--teal); box-shadow: 0 8px 30px rgba(26,122,138,0.12); transform: translateY(-4px); }
+  .retailer-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .retailer-title { font-weight: 700; font-size: 1.05rem; color: var(--navy); margin-bottom: 0.5rem; }
+  .retailer-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+  .contact-form {
+    background: white; border: 1px solid rgba(0,0,0,0.07); border-radius: 20px;
+    padding: 2.5rem; margin-top: 3rem; max-width: 680px; margin-left: auto; margin-right: auto;
+  }
+  .contact-form h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--navy); margin-bottom: 1.5rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1rem; }
+  .form-label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--navy); margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .form-input {
+    width: 100%; padding: 0.75rem 1rem; border: 1.5px solid rgba(0,0,0,0.1);
+    border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.92rem;
+    color: var(--text); transition: all 0.2s; outline: none;
+  }
+  .form-input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(26,122,138,0.08); }
+  .form-input.textarea { resize: vertical; min-height: 110px; }
+  .form-submit {
+    width: 100%; background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    color: white; border: none; border-radius: 10px; padding: 0.9rem;
+    font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.25s;
+    font-family: 'DM Sans', sans-serif; margin-top: 0.5rem;
+  }
+  .form-submit:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(26,122,138,0.4); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep); padding: 3.5rem 3rem 2rem;
+    border-top: 1px solid rgba(77,214,232,0.08);
+  }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand-name {
+    font-family: 'Playfair Display', serif; font-size: 1.3rem; color: white; margin-bottom: 0.75rem;
+  }
+  .footer-brand-name span { color: var(--aqua); }
+  .footer-brand-desc { color: rgba(255,255,255,0.45); font-size: 0.88rem; line-height: 1.6; margin-bottom: 1.25rem; }
+  .footer-contact-item { display: flex; align-items: center; gap: 0.5rem; color: rgba(255,255,255,0.5); font-size: 0.85rem; margin-bottom: 0.5rem; }
+  .footer-contact-item a { color: var(--aqua); text-decoration: none; }
+  .footer-col-title { color: white; font-weight: 600; font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem; }
+  .footer-link {
+    display: block; color: rgba(255,255,255,0.45); font-size: 0.85rem;
+    margin-bottom: 0.6rem; cursor: pointer; transition: color 0.2s; background: none; border: none;
+    font-family: 'DM Sans', sans-serif; text-align: left; padding: 0;
+  }
+  .footer-link:hover { color: var(--aqua); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { color: rgba(255,255,255,0.3); font-size: 0.8rem; }
+  .footer-patent { color: rgba(77,214,232,0.5); font-size: 0.78rem; }
+
+  /* ── MISC ── */
+  .divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(26,122,138,0.2), transparent); margin: 0 3rem; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero-content, .info-hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .features-grid, .testimonials-grid, .retailers-grid, .specs-grid { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .steps::before { display: none; }
+    .faq-grid, .info-features-grid, .care-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .cta-banner { margin: 0 1.5rem 3rem; padding: 2.5rem; }
+    .section { padding: 3.5rem 1.5rem; }
+  }
+  @media (max-width: 600px) {
+    .features-grid, .testimonials-grid, .retailers-grid, .specs-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-content { padding: 3rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ NAVIGATION ══ -->
+<nav>
+  <a class="nav-logo" onclick="showPage('home')">
+    <div class="nav-logo-mark">F</div>
+    <span class="nav-logo-text">Float <span>No More</span></span>
+  </a>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="showPage('home')">Home</button>
+    <button class="nav-link" onclick="showPage('info')">Product</button>
+    <button class="nav-link" onclick="showPage('specs')">Specs</button>
+    <button class="nav-link" onclick="showPage('faq')">FAQ</button>
+    <button class="nav-link" onclick="showPage('retailers')">Retailers</button>
+  </div>
+  <button class="nav-cta" onclick="showPage('info')">Order Now →</button>
+</nav>
+
+<!-- ════════════════════════════════════════
+     HOME PAGE
+════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bubbles">
+      <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+      <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+    </div>
+    <div class="hero-content">
+      <div>
+        <div class="hero-badge">Patented Hot Tub Solution</div>
+        <h1 class="hero-h1">Stop Floating.<br><em>Start Relaxing.</em></h1>
+        <p class="hero-p">The weighted belt engineered to keep you grounded in your hot tub — so you can actually unwind without constantly repositioning.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="showPage('info')">Shop Now</button>
+          <button class="btn-outline" onclick="showPage('info')">Learn More</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-card-title">Why Float No More?</div>
+          <div class="feature-pill"><span class="feature-pill-icon">⚓</span> Stay seated effortlessly</div>
+          <div class="feature-pill"><span class="feature-pill-icon">🌊</span> Works with any jet setting</div>
+          <div class="feature-pill"><span class="feature-pill-icon">⚡</span> Quick-dry mesh fabric</div>
+          <div class="feature-pill"><span class="feature-pill-icon">🔧</span> Adjustable & customizable</div>
+          <div class="feature-pill"><span class="feature-pill-icon">🛡️</span> UV & chemical resistant</div>
+          <div class="hero-stats">
+            <div class="hero-stat"><div class="hero-stat-num">8 lbs</div><div class="hero-stat-label">Max Weight</div></div>
+            <div class="hero-stat"><div class="hero-stat-num">3</div><div class="hero-stat-label">Bags Included</div></div>
+            <div class="hero-stat"><div class="hero-stat-num">52"</div><div class="hero-stat-label">Max Waist</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-wave">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,60 C200,120 400,0 600,60 C800,120 1000,0 1200,60 L1200,120 L0,120 Z" fill="#faf7f2"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section features-bg">
+    <div class="section-inner">
+      <div class="features-header">
+        <div class="section-label" style="color:var(--aqua)">Engineered for Comfort</div>
+        <h2 class="section-title">Everything You Need to Sink In</h2>
+        <p class="section-sub">Every detail of the Float No More was designed with your relaxation in mind.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🧵</div>
+          <div class="feature-card-title">UV & Chemical Resistant Fabric</div>
+          <div class="feature-card-desc">High-density polyester mesh holds up beautifully against chlorine, bromine, and direct sunlight season after season.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🪝</div>
+          <div class="feature-card-title">Easy Velcro Closure</div>
+          <div class="feature-card-desc">Secure, simple, and one-handed. Snap it on before you step in and forget it's even there while you soak.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚖️</div>
+          <div class="feature-card-title">Customizable Buoyancy</div>
+          <div class="feature-card-desc">Add or remove weight bags to dial in your perfect sit. Each 4-lb bag lets you fine-tune exactly how grounded you feel.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💧</div>
+          <div class="feature-card-title">Quick-Dry Mesh</div>
+          <div class="feature-card-desc">Full mesh construction drains immediately and dries as fast as your swimsuit — no lingering moisture, no bacteria, no odors.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📏</div>
+          <div class="feature-card-title">Universal Fit Strap</div>
+          <div class="feature-card-desc">The removable body strap adjusts to fit waist sizes from 28" up to 52", so it works for virtually any body type.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🤝</div>
+          <div class="feature-card-title">Share the Experience</div>
+          <div class="feature-card-desc">Weights work independently on your lap too — pass them to a friend sharing the tub without needing extra equipment.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- How It Works -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-label">Simple as That</div>
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-sub">Three steps to total hot tub bliss. No tools, no setup, no fuss.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-title">Strap It On</div>
+          <div class="step-desc">Adjust the belt to your waist and secure the velcro closure before entering the tub. It takes seconds.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-title">Customize Your Weight</div>
+          <div class="step-desc">Pop in 1, 2, or 3 weight bags to match your buoyancy level. Start light and add more as needed.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-title">Sit Back & Soak</div>
+          <div class="step-desc">Lower yourself in and enjoy staying exactly where you want to be — no more floating, no more fidgeting.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section testimonials-bg">
+    <div class="section-inner">
+      <div class="testimonials-header">
+        <div class="section-label" style="color:var(--aqua)">What Customers Say</div>
+        <h2 class="section-title">Real People. Real Relief.</h2>
+        <p class="section-sub">Join thousands of hot tub lovers who finally figured out how to stay put.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">We've had our hot tub for years but always struggled to stay in our seats when the jets were on. Float No More completely changed that. We use it every single soak now.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">MK</div>
+            <div><div class="author-name">Mark & Karen</div><div class="author-loc">Texas, USA</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">I was skeptical at first but it works perfectly. The adjustable strap makes it comfortable and I love that I can dial in exactly how much weight I need.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">SL</div>
+            <div><div class="author-name">Sandra L.</div><div class="author-loc">Colorado, USA</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">Such a brilliant and simple solution. My husband and I both use the weights (him in the belt, me on my lap) and we both stay grounded. Great product!</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">JP</div>
+            <div><div class="author-name">Janet P.</div><div class="author-loc">Arizona, USA</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-banner">
+    <h2 class="cta-banner-title">Ready to Stop Floating?</h2>
+    <p class="cta-banner-sub">Order Float No More today and transform every soak into true relaxation.</p>
+    <button class="btn-primary" onclick="showPage('info')">Shop Now — Free Shipping</button>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════════════
+     INFO / PRODUCT PAGE
+════════════════════════════════════════ -->
+<div class="page" id="page-info">
+
+  <div class="info-hero">
+    <div class="info-hero-inner">
+      <div>
+        <div class="section-label" style="color:var(--aqua)">The Product</div>
+        <h1 class="section-title" style="color:white; font-size:clamp(2.5rem,4vw,3.5rem)">Float No More<br>Weighted Belt</h1>
+        <p class="section-sub">A patented, weighted device that prevents unwanted buoyancy while you try to relax in your hot tub. One belt. Complete peace of mind.</p>
+        <div style="margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap;">
+          <button class="btn-primary" style="font-size:1.05rem; padding:1rem 2.5rem;">Order Now</button>
+          <button class="btn-outline" onclick="showPage('specs')">View Specs</button>
+        </div>
+      </div>
+      <div class="product-visual">
+        <div class="product-emoji">🛁</div>
+        <p style="color:rgba(255,255,255,0.6); font-size:0.9rem; margin-bottom:1.25rem;">Each kit includes:</p>
+        <div><span class="product-tag">1 Mesh Belt Bag</span><span class="product-tag">2 × 4 lb Weights</span></div>
+        <div style="margin-top:0.5rem;"><span class="product-tag">Adjustable Strap</span><span class="product-tag">Velcro Closure</span></div>
+        <div style="margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid rgba(77,214,232,0.15);">
+          <p style="color:rgba(255,255,255,0.45); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.5rem;">Patented Design</p>
+          <p style="color:var(--aqua); font-weight:600; font-size:0.9rem;">US Patent Pending</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section info-features">
+    <div class="section-inner">
+      <div class="section-label">Features</div>
+      <h2 class="section-title">Built Different. Built Better.</h2>
+      <p class="section-sub">Every component of Float No More was chosen with water, comfort, and durability in mind.</p>
+      <div class="info-features-grid">
+        <div class="info-feature-item">
+          <div class="info-feature-check">✓</div>
+          <div class="info-feature-text"><strong style="color:var(--navy);display:block;margin-bottom:0.2rem;">UV & Chemical-Resistant Fabric</strong>Made of comfortable, long-lasting material that handles harsh hot tub chemicals without degrading.</div>
+        </div>
+        <div class="info-feature-item">
+          <div class="info-feature-check">✓</div>
+          <div class="info-feature-text"><strong style="color:var(--navy);display:block;margin-bottom:0.2rem;">Easy Velcro Closure</strong>Keeps the weights secure during even the most powerful jet sessions.</div>
+        </div>
+        <div class="info-feature-item">
+          <div class="info-feature-check">✓</div>
+          <div class="info-feature-text"><strong style="color:var(--navy);display:block;margin-bottom:0.2rem;">Customizable Buoyancy</strong>Each bag holds up to 3 weights so you can add or remove to find your perfect sit.</div>
+        </div>
+        <div class="info-feature-item">
+          <div class="info-feature-check">✓</div>
+          <div class="info-feature-text"><strong style="color:var(--navy);display:block;margin-bottom:0.2rem;">Quick-Drying Mesh</strong>Prevents bacteria growth and unpleasant odors between uses.</div>
+        </div>
+        <div class="info-feature-item">
+          <div class="info-feature-check">✓</div>
+          <div class="info-feature-text"><strong style="color:var(--navy);display:block;margin-bottom:0.2rem;">Removable Body Strap</strong>Adjusts to fit virtually any waist size for personalized comfort.</div>
+        </div>
+        <div class="info-feature-item">
+          <div class="info-feature-check">✓</div>
+          <div class="info-feature-text"><strong style="color:var(--navy);display:block;margin-bottom:0.2rem;">Bag-Free Weight Option</strong>Weights can be used independently by placing them on your lap — perfect for sharing.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-banner" style="max-width:1200px; margin:0 auto 5rem; display:block;">
+    <h2 class="cta-banner-title">Questions? We're Here.</h2>
+    <p class="cta-banner-sub">Reach us at <strong>info@floatnomore.com</strong> or call <strong>830-359-0961</strong>. We're always happy to help.</p>
+    <button class="btn-primary" onclick="showPage('faq')">Read the FAQ</button>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════════════
+     FAQ PAGE
+════════════════════════════════════════ -->
+<div class="page" id="page-faq">
+
+  <div class="faq-hero">
+    <div class="section-label" style="color:var(--aqua); text-align:center;">Got Questions?</div>
+    <h1 class="section-title" style="color:white; font-size:clamp(2.5rem,4vw,3.5rem);">Frequently Asked Questions</h1>
+    <p class="section-sub" style="margin:1rem auto 0;">Everything you need to know about Float No More. Still curious? Drop us a line anytime.</p>
+  </div>
+
+  <section class="section faq-section">
+    <div class="section-inner">
+      <div class="faq-grid">
+        <div class="faq-item">
+          <div class="faq-q"><span><span class="faq-emoji">🛁</span>What is Float No More?</span></div>
+          <div class="faq-a">Float No More is a comfortable, weighted belt designed to keep you anchored in your hot tub — even with the jets on full blast. No more floating away or constantly repositioning. Just sit back, relax, and enjoy your soak.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span><span class="faq-emoji">💡</span>How does it work?</span></div>
+          <div class="faq-a">Our belt uses strategically placed marble weights that gently counteract the lift from your hot tub jets. The ergonomic design hugs your waist without digging in, so you feel supported — not strapped in.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span><span class="faq-emoji">📏</span>Will it fit me?</span></div>
+          <div class="faq-a">Yes! Float No More is designed to fit most body types. The adjustable strap accommodates waist sizes from approximately 28" to 52". If you have sizing concerns, feel free to contact us before ordering.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span><span class="faq-emoji">🧼</span>Is it waterproof and easy to clean?</span></div>
+          <div class="faq-a">Absolutely. The belt is made with water-resistant, quick-drying materials. Just rinse it off with fresh water and hang it to air dry after each use. No machine washing needed.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span><span class="faq-emoji">🔧</span>Do I need tools or installation?</span></div>
+          <div class="faq-a">Nope — no tools, no setup. Just strap it on, slide into your tub, and let the magic happen. It's that easy.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span><span class="faq-emoji">👨‍👩‍👧‍👦</span>Is it safe for kids or elderly users?</span></div>
+          <div class="faq-a">Float No More is safe for adults and teens with supervision. We don't recommend it for unsupervised children or anyone with mobility issues without consulting a healthcare professional first.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span><span class="faq-emoji">🌍</span>Where do you ship?</span></div>
+          <div class="faq-a">We currently ship across the United States and select international locations. Shipping rates and delivery times are calculated at checkout. If your country isn't listed, send us a message — we may still be able to help.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span><span class="faq-emoji">⏱</span>How long does shipping take?</span></div>
+          <div class="faq-a">Orders typically ship within 2–3 business days, and standard delivery takes 5–10 business days depending on your location. You'll receive a tracking number once your order is on its way.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span><span class="faq-emoji">🔄</span>What's your return policy?</span></div>
+          <div class="faq-a">We want you to love your soaking experience. If you're not satisfied, we accept returns within 30 days of delivery. The item must be in original condition. Contact us to initiate a return.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span><span class="faq-emoji">💳</span>What payment methods do you accept?</span></div>
+          <div class="faq-a">We accept all major credit cards, PayPal, and other secure checkout options. Your payment information is always protected with industry-standard encryption.</div>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:3rem; padding:2rem; background:white; border-radius:16px; border:1px solid rgba(0,0,0,0.07);">
+        <p style="font-weight:600; color:var(--navy); font-size:1.05rem; margin-bottom:0.5rem;">Still have questions?</p>
+        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:1.25rem;">We're happy to help you soak smarter. Reach out anytime.</p>
+        <a href="mailto:info@floatnomore.com" style="color:var(--teal); font-weight:600; text-decoration:none; margin-right:1.5rem;">📧 info@floatnomore.com</a>
+        <a href="tel:+18303590961" style="color:var(--teal); font-weight:600; text-decoration:none;">📞 830-359-0961</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ════════════════════════════════════════
+     SPECS PAGE
+════════════════════════════════════════ -->
+<div class="page" id="page-specs">
+
+  <div class="specs-hero">
+    <div class="specs-hero-inner">
+      <div class="section-label" style="color:var(--aqua)">Technical Details</div>
+      <h1 class="section-title" style="color:white;">Product Specifications</h1>
+      <p class="section-sub">Everything you need to know about what's in the box and how to take care of it.</p>
+      <div class="specs-tabs">
+        <button class="spec-tab active" onclick="switchTab('highlights')">Highlights</button>
+        <button class="spec-tab" onclick="switchTab('specs')">Specifications</button>
+        <button class="spec-tab" onclick="switchTab('care')">Care Instructions</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="section specs-section">
+    <div class="section-inner">
+
+      <div id="tab-highlights">
+        <div class="section-label">At a Glance</div>
+        <h2 class="section-title">Mesh Bag — Key Features</h2>
+        <div class="specs-grid">
+          <div class="spec-card"><div class="spec-card-icon">📐</div><div class="spec-card-label">Dimensions</div><div class="spec-card-value">12" (H) × 8" (W)</div></div>
+          <div class="spec-card"><div class="spec-card-icon">⚖️</div><div class="spec-card-label">Bag Weight</div><div class="spec-card-value">&lt; 1 lb</div></div>
+          <div class="spec-card"><div class="spec-card-icon">🏋️</div><div class="spec-card-label">Max Weight Load</div><div class="spec-card-value">3 Weight Bags</div></div>
+          <div class="spec-card"><div class="spec-card-icon">🧵</div><div class="spec-card-label">Material</div><div class="spec-card-value">Polyester Mesh + Nylon</div></div>
+          <div class="spec-card"><div class="spec-card-icon">📏</div><div class="spec-card-label">Waist Range</div><div class="spec-card-value">28" – 52"</div></div>
+          <div class="spec-card"><div class="spec-card-icon">🧱</div><div class="spec-card-label">Weight per Bag</div><div class="spec-card-value">4 lbs each</div></div>
+        </div>
+      </div>
+
+      <div id="tab-specs" style="display:none;">
+        <div class="section-label">Full Details</div>
+        <h2 class="section-title">Technical Specifications</h2>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:2rem;">
+          <div style="background:white; border:1px solid rgba(0,0,0,0.07); border-radius:12px; overflow:hidden;">
+            <div style="background:var(--navy); padding:1rem 1.5rem; color:white; font-weight:600; font-size:0.9rem;">Mesh Bag</div>
+            <div style="padding:1.5rem;">
+              <div style="display:flex; justify-content:space-between; padding:0.75rem 0; border-bottom:1px solid rgba(0,0,0,0.05); font-size:0.88rem;"><span style="color:var(--muted)">Material</span><span style="font-weight:500;">High-density polyester mesh + nylon straps</span></div>
+              <div style="display:flex; justify-content:space-between; padding:0.75rem 0; border-bottom:1px solid rgba(0,0,0,0.05); font-size:0.88rem;"><span style="color:var(--muted)">Height</span><span style="font-weight:500;">12 inches</span></div>
+              <div style="display:flex; justify-content:space-between; padding:0.75rem 0; border-bottom:1px solid rgba(0,0,0,0.05); font-size:0.88rem;"><span style="color:var(--muted)">Width</span><span style="font-weight:500;">8 inches</span></div>
+              <div style="display:flex; justify-content:space-between; padding:0.75rem 0; border-bottom:1px solid rgba(0,0,0,0.05); font-size:0.88rem;"><span style="color:var(--muted)">Bag weight</span><span style="font-weight:500;">Approx. &lt;1 lb</span></div>
+              <div style="display:flex; justify-content:space-between; padding:0.75rem 0; font-size:0.88rem;"><span style="color:var(--muted)">Max bags</span><span style="font-weight:500;">3 Float No More weights</span></div>
+            </div>
+          </div>
+          <div style="background:white; border:1px solid rgba(0,0,0,0.07); border-radius:12px; overflow:hidden;">
+            <div style="background:var(--teal); padding:1rem 1.5rem; color:white; font-weight:600; font-size:0.9rem;">Belt System</div>
+            <div style="padding:1.5rem;">
+              <div style="display:flex; justify-content:space-between; padding:0.75rem 0; border-bottom:1px solid rgba(0,0,0,0.05); font-size:0.88rem;"><span style="color:var(--muted)">Closure type</span><span style="font-weight:500;">Velcro</span></div>
+              <div style="display:flex; justify-content:space-between; padding:0.75rem 0; border-bottom:1px solid rgba(0,0,0,0.05); font-size:0.88rem;"><span style="color:var(--muted)">Waist range</span><span style="font-weight:500;">28" – 52"</span></div>
+              <div style="display:flex; justify-content:space-between; padding:0.75rem 0; border-bottom:1px solid rgba(0,0,0,0.05); font-size:0.88rem;"><span style="color:var(--muted)">Strap type</span><span style="font-weight:500;">Removable & adjustable</span></div>
+              <div style="display:flex; justify-content:space-between; padding:0.75rem 0; border-bottom:1px solid rgba(0,0,0,0.05); font-size:0.88rem;"><span style="color:var(--muted)">Chemical resistance</span><span style="font-weight:500;">UV & chemical resistant</span></div>
+              <div style="display:flex; justify-content:space-between; padding:0.75rem 0; font-size:0.88rem;"><span style="color:var(--muted)">Weight per bag</span><span style="font-weight:500;">4 lbs each</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-care" style="display:none;">
+        <div class="section-label">Maintenance</div>
+        <h2 class="section-title">Care Instructions</h2>
+        <div class="care-grid">
+          <div class="care-item"><div class="care-icon">🚿</div><div class="care-text"><strong>Rinse After Each Use</strong>Always rinse with fresh water immediately after soaking to remove chlorine and mineral buildup.</div></div>
+          <div class="care-item"><div class="care-icon">🌬️</div><div class="care-text"><strong>Hang Dry in Shade</strong>Hang in a well-ventilated, shaded area. Avoid prolonged direct sunlight during drying.</div></div>
+          <div class="care-item"><div class="care-icon">🚫</div><div class="care-text"><strong>No Machine Washing</strong>Avoid machine washing or tumble drying to preserve mesh integrity and strap elasticity.</div></div>
+          <div class="care-item"><div class="care-icon">📦</div><div class="care-text"><strong>Store Flat or Rolled</strong>Store in a dry, cool place — flat or loosely rolled — to prevent mildew between uses.</div></div>
+          <div class="care-item"><div class="care-icon">✅</div><div class="care-text"><strong>Breathable Design</strong>Full mesh design ensures airflow and quick drainage, so it's naturally odor-resistant when cared for properly.</div></div>
+          <div class="care-item"><div class="care-icon">💼</div><div class="care-text"><strong>Easy to Store</strong>Folds flat for compact storage when not in use — slips into a bag or drawer with ease.</div></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<!-- ════════════════════════════════════════
+     RETAILERS PAGE
+════════════════════════════════════════ -->
+<div class="page" id="page-retailers">
+
+  <div class="retailers-hero">
+    <div class="section-label" style="color:var(--aqua); text-align:center;">Partnership</div>
+    <h1 class="section-title" style="color:white; font-size:clamp(2.5rem,4vw,3.5rem);">Become a Retailer</h1>
+    <p class="section-sub">Interested in carrying Float No More in your store? We'd love to partner with you and bring this patented solution to more hot tub lovers.</p>
+  </div>
+
+  <section class="section retailers-section">
+    <div class="section-inner">
+      <div class="section-label">Why Partner With Us</div>
+      <h2 class="section-title">Built for Retail Success</h2>
+      <div class="retailers-grid">
+        <div class="retailer-card">
+          <div class="retailer-icon">🏅</div>
+          <div class="retailer-title">Patented Product</div>
+          <div class="retailer-desc">Carry an exclusive, patent-pending product your competitors won't have — a genuine differentiator in the hot tub accessories space.</div>
+        </div>
+        <div class="retailer-card">
+          <div class="retailer-icon">📈</div>
+          <div class="retailer-title">Proven Demand</div>
+          <div class="retailer-desc">With thousands of happy customers and a product that solves a real, universal problem, Float No More practically sells itself.</div>
+        </div>
+        <div class="retailer-card">
+          <div class="retailer-icon">🤝</div>
+          <div class="retailer-title">Personal Support</div>
+          <div class="retailer-desc">Work directly with our founder team. We're a small business that takes every retail relationship seriously and personally.</div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Get in Touch</h3>
+        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:1.5rem;">Fill out the form below and we'll get back to you within 1 business day.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input class="form-input" type="text" placeholder="Jane">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input class="form-input" type="text" placeholder="Smith">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-input" type="email" placeholder="jane@yourstore.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input class="form-input" type="tel" placeholder="(555) 000-0000">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Store / Business Name</label>
+          <input class="form-input" type="text" placeholder="Your Store Name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-input textarea" placeholder="Tell us a bit about your store and how you'd like to carry Float No More..."></textarea>
+        </div>
+        <button class="form-submit">Send Message →</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">Float <span>No More</span></div>
+        <p class="footer-brand-desc">The patented weighted belt that keeps you grounded in your hot tub — so every soak is the relaxation you deserve.</p>
+        <div class="footer-contact-item">📧 <a href="mailto:info@floatnomore.com">info@floatnomore.com</a></div>
+        <div class="footer-contact-item">📞 <a href="tel:+18303590961">830-359-0961</a></div>
+      </div>
+      <div>
+        <div class="footer-col-title">Product</div>
+        <button class="footer-link" onclick="showPage('info')">How It Works</button>
+        <button class="footer-link" onclick="showPage('specs')">Specifications</button>
+        <button class="footer-link" onclick="showPage('home')">Features</button>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <button class="footer-link" onclick="showPage('faq')">FAQ</button>
+        <button class="footer-link" onclick="showPage('faq')">Return Policy</button>
+        <button class="footer-link" onclick="showPage('home')">Testimonials</button>
+      </div>
+      <div>
+        <div class="footer-col-title">Business</div>
+        <button class="footer-link" onclick="showPage('retailers')">Become a Retailer</button>
+        <button class="footer-link" onclick="window.location='mailto:info@floatnomore.com'">Contact Us</button>
+        <button class="footer-link" onclick="showPage('home')">Leave a Review</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 Float No More. All rights reserved.</span>
+      <span class="footer-patent">US Patent Pending</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  const map = { home: 0, info: 1, specs: 2, faq: 3, retailers: 4 };
+  const links = document.querySelectorAll('.nav-link');
+  if (links[map[name]]) links[map[name]].classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function switchTab(tab) {
+  ['highlights','specs','care'].forEach(t => {
+    document.getElementById('tab-' + t).style.display = t === tab ? 'block' : 'none';
+  });
+  document.querySelectorAll('.spec-tab').forEach((btn, i) => {
+    btn.classList.toggle('active', ['highlights','specs','care'][i] === tab);
+  });
+}
+</script>
+</body>
+</html>
